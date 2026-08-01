@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Socket.IO Tutorial</title>
+		<script src="/socket.io/socket.io.js"></script>
+	</head>
+	<body>
+		<h1>Hello Socket.IO!</h1>
+		<script>
+			const socket = io();
+			socket.on("connect", () => console.log("Connected to the server"));
+			socket.on("disconnect", () =>
+				console.log("Disconnected from the server"),
+			);
+		</script>
+		<script>
+			socket.on("chat message", (data) => {
+				console.log(`${data.user}: ${data.message}`);
+			});
+
+			// Example: immediately emit something
+			socket.emit("chat message", { user: "John", message: "Hello, World!" });
+		</script>
+	</body>
+</html>
